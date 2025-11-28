@@ -12,9 +12,14 @@ class TicTacToe:
 
     def show_board(self):
         print("\n")
-        rows = [[self.board[i+j] for i in range(1, 4)] for j in range(0, 7, 3)]
-        for row in rows:
-            print(row)
+        for i in range(1, 10, 3):
+            # Show cell content or cell number if empty
+            cell1 = self.board[i] if self.board[i] != ' ' else str(i)
+            cell2 = self.board[i+1] if self.board[i+1] != ' ' else str(i+1)
+            cell3 = self.board[i+2] if self.board[i+2] != ' ' else str(i+2)
+            print(f" {cell1} | {cell2} | {cell3} ")
+            if i < 7:  # Don't print separator after last row
+                print("-----------")
         print("\n")
 
     def fix_spot(self, cell, player):
